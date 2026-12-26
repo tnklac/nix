@@ -35,8 +35,9 @@
         name = "guest";
       };
     };
+  };
 
-
-
+  programs.brave = {
+    enable = true;
   };
 }
