@@ -33,6 +33,7 @@
 		loader.efi.canTouchEfiVariables = true;
 		kernelParams = [
       #"i915.enable_psr=2"
+      "i915.enable_fbc=1"
       "nvme_core.default_ps_max_latency_us=5500"
       "pcie_aspm=force"
       #"maxcpus=4"

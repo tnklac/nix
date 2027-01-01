@@ -19,10 +19,10 @@
 
 
 
-    tor = {
-      enable = true;
-      client.enable = true;
-    };
+    # tor = {
+    #   enable = true;
+    #   client.enable = true;
+    # };
 
     thermald.enable = true;
 

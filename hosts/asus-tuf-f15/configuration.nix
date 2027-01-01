@@ -38,6 +38,7 @@
   environment.sessionVariables = {
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
     LIBVA_DRIVER_NAME = "nvidia";
+    NIXOS_OZONE_WL = "1";
   };
 
 
@@ -50,7 +51,7 @@
   
   
   services = {
-    tailscale.enable = true;
+    # tailscale.enable = true;
     asusd = {
       enable = true;
       #enableUserService = true;
