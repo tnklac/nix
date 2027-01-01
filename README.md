@@ -1,26 +1,5 @@
 # NixOS Configuration
 
-My personal NixOS setup, built to be clean, comfortable for daily work, and easy to set up on new machines.
-
-## What's Inside
-
-- **Desktop**: Hyprland + Noctalia Shell
-- **Terminal & Editor**: Kitty, Zsh (Powerlevel10k), Neovim, Yazi
-- **Daily Apps**: Brave, Firefox, VS Code, Obsidian, Discord, Spotify (Spicetify)
-- **Modular Extras**: Optional toggles for Laptop battery saving, Intel/NVIDIA GPUs, ASUS controls, Gaming (Steam), Docker, and Secure Boot
-
-## Structure
-
-```text
-.
-├── flake.nix          # Entry point & list of machines
-├── hosts/             # Per-machine settings (hardware & feature toggles)
-│   └── asus-tuf-f15/
-└── modules/
-    ├── nixos/         # Shared system modules
-    └── home-manager/  # Shared user apps & configs
-```
-
 ## Deploy on an Existing Machine
 
 1. Clone this repository:
