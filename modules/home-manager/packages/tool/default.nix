@@ -20,12 +20,7 @@
     zsh-powerlevel10k
     gparted
     steam-run
-    blueman
-    networkmanagerapplet
-    grim
-    slurp
     wl-clipboard
-    swaynotificationcenter
     imagemagick
   ];
 }

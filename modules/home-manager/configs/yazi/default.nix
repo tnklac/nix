@@ -20,18 +20,11 @@
 
 
         ];
-          set_wall = [
-            {
-              run = ''${pkgs.awww}/bin/awww img %s'';
-              orphan = true;
-              desc = "Set as Wallpaper";
-            }
-          ];
         };
     
         open = {
           rules = [
-            { mime = "image/*"; use = [ "open" "set_wall" ]; }
+            { mime = "image/*"; use = [ "open" ]; }
             { mime = "text/*"; use = [ "edit" ]; }
           ];
         };

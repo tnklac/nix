@@ -5,7 +5,7 @@
 		enable = true;
 		autosuggestion.enable = true;
 		shellAliases = {
-			upd = "sudo nix-channel --update";
+			upd = "nix flake update --flake ~/nixos";
 			upg = "sudo nixos-rebuild switch --flake ~/nixos#cyme-asus";
 			gc = "sudo nix-collect-garbage -d";
 			hgc = "nix-collect-garbage -d";

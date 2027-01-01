@@ -6,7 +6,7 @@
     
     package = pkgs.bibata-cursors;
     
-    name = "Bibata-Mordern-Ice"; 
+    name = "Bibata-Modern-Ice"; 
     
     size = 24; 
   };

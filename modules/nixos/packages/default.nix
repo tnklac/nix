@@ -1,12 +1,6 @@
 {pkgs, config, ...}:
 {
   programs = {
-    sway = {
-      enable =true;
-      wrapperFeatures.gtk = true;
-      # package = pkgs.swayfx;
-    };
-
     hyprland = {
       enable = true;
     };
@@ -38,7 +32,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    linuxPackages.nvidia_x11 
     cudaPackages.cudatoolkit
     vim
     wget
@@ -49,7 +42,6 @@
     lshw
     asusctl
     powertop
-    wlsunset #bug
     rar
     zip
     unzip
@@ -73,7 +65,6 @@
     podman
     egl-wayland
     gpu-screen-recorder
-    qt6Packages.qt6ct
 
     #catppuccin-sddm
     #libsForQt5.qt5.qtgraphicaleffects
@@ -93,7 +84,7 @@
 
 
     kitty
-    btop
+    btop-cuda
     cloudflared
   ];
 
