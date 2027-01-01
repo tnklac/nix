@@ -1,37 +1,10 @@
-{lib, pkgs, ...}:
+{ lib, ... }:
 {
   services = {
-
-    upower.enable = true;
-
-    switcherooControl.enable = true;
-    #desktopManager.cosmic.enable = true;
-
-
-
     xserver = {
       enable = true;
-      videoDrivers = [
-      "modesetting"
-      "nvidia"
-      ];
+      videoDrivers = lib.mkDefault [ "modesetting" ];
     };
-
-
-
-    # tor = {
-    #   enable = true;
-    #   client.enable = true;
-    # };
-
-    thermald.enable = true;
-
-
-
-    
-
-
-
 
     pipewire = {
       enable = true;
@@ -39,6 +12,7 @@
       alsa.support32Bit = true;
       pulse.enable = true;
     };
+
     libinput = {
       enable = true;
       touchpad = {
@@ -47,26 +21,7 @@
         disableWhileTyping = true;
         clickMethod = "clickfinger";
       };
-      
     };
-
-    power-profiles-daemon.enable = true;
-    
-
-
-
-    #mysql = {
-    #  enable = true;
-    #  package = pkgs.mysql84;
-    #};
-
-
-    #postgresql = {
-    #  enable = true;
-    #  package = pkgs.postgresql;
-    #};
-
-    # greetd.enable = lib.mkDefault false;
 
     displayManager.ly = {
       enable = true;
@@ -78,29 +33,6 @@
       };
     };
 
-    # displayManager.noctalia-greeter = {
-    #   enable = true;
-    #   settings = {
-    #     cursor.size = 24;
-    #     keyboard.layout = "us";
-    #   };
-    #   cursorTheme = {
-    #     package = pkgs.bibata-cursors;
-    #     name = "Bibata-Modern-Ice";
-    #   };
-    # };
-
-    #displayManager = {
-    #  sddm.enable = true;
-    #  sddm.wayland.enable = true;
-    #  sddm.theme = "catppuccin-mocha-mauve";
-    #  sddm.package = pkgs.kdePackages.sddm;
-    #};
-
     openssh.enable = true;
-
   };
-
-  # systemd.services.mysql.wantedBy = lib.mkForce [];
-
 }

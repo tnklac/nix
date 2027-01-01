@@ -3,6 +3,7 @@
 
 {
 	imports = [
+		./hyprland/default.nix
 		./kitty/default.nix
 		./zsh/default.nix
     ./theme/default.nix

@@ -1,6 +1,7 @@
-{lib, config, ...}:
+{ ... }:
 {
   imports = [
+    ./core/default.nix
     ./hardware/default.nix
     ./boot/default.nix
     ./network/default.nix
@@ -14,7 +15,6 @@
     ./fonts/default.nix
     ./i18n/default.nix
   ];
-
 }
 
 

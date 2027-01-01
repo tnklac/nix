@@ -1,54 +1,40 @@
-{lib, ...}:
+{ lib, pkgs, config, ... }:
+let
+  cfg = config.my.boot;
+in
 {
-	boot = {
-		loader.systemd-boot.enable=false;
+  options.my.boot = {
+    secureBoot = lib.mkEnableOption "Limine Secure Boot via sbctl";
+    latestKernel = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Use latest Linux kernel packages";
+    };
+  };
 
-    loader.limine.enable = true;
-    loader.limine.secureBoot.enable = true;
+  config = {
+    boot = {
+      loader = {
+        systemd-boot.enable = false;
+        limine = {
+          enable = true;
+          secureBoot.enable = cfg.secureBoot;
+        };
+        efi.canTouchEfiVariables = true;
+      };
 
-		#loader.grub = {
-    #			enable = true;
-    #			
-    #			device = "nodev"; 
-    #			
-    #			efiSupport = true;
-    #			
-    #			# dual-boot
-    #			useOSProber = true;
-    #			
-    #			#snapshot limits
-    #			configurationLimit = 10;
+      kernelPackages = lib.mkIf cfg.latestKernel pkgs.linuxPackages_latest;
 
-		#};
+      extraModprobeConfig = ''
+        options snd_hda_intel power_save=1
+      '';
 
-    #loader.systemd-boot.enable = lib.mkForce false;
-    #loader.efi.efiSysMountPoint = "/boot";
-
-
-    #lanzaboote = {
-    #  enable = true;
-    #  pkiBundle = "/var/lib/sbctl";
-    #};
-
-		loader.efi.canTouchEfiVariables = true;
-		kernelParams = [
-      #"i915.enable_psr=2"
-      "i915.enable_fbc=1"
-      "nvme_core.default_ps_max_latency_us=5500"
-      "pcie_aspm=force"
-      #"maxcpus=4"
-    ];
-
-    extraModprobeConfig = ''
-      options snd_hda_intel power_save=1
-    '';
-
-    kernel.sysctl = {
-      "kernel.nmi_watchdog" = 0;
-      "vm.dirty_writeback_centisecs" = 1500;
+      kernel.sysctl = {
+        "kernel.nmi_watchdog" = 0;
+        "vm.dirty_writeback_centisecs" = 1500;
+      };
     };
 
-	};
-
-
+    environment.systemPackages = lib.optionals cfg.secureBoot [ pkgs.sbctl ];
+  };
 }

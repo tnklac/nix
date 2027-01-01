@@ -1,92 +1,72 @@
-{pkgs, config, ...}:
+{ lib, pkgs, config, ... }:
+let
+  btopPkg = if config.my.hardware.nvidia.enable then pkgs.btop-cuda else pkgs.btop;
+in
 {
-  programs = {
-    hyprland = {
-      enable = true;
-    };
-    
-    dconf.enable = true;
-    zsh.enable = true;
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true;      # Steam Remote Play
-      dedicatedServer.openFirewall = true; # Local Server
-      localNetworkGameTransfers.openFirewall = true; # Tải game qua LAN giữa các máy
-    };
-    obs-studio = {
-      enable = true;
-      package = (
-        pkgs.obs-studio.override {
-        cudaSupport = true;
-        }
-      );
-      plugins = with pkgs.obs-studio-plugins; [
-        wlrobs                    
-        obs-pipewire-audio-capture 
-        obs-vaapi                 
-      ];
-
-
-    };
-
+  options.my.gaming = {
+    enable = lib.mkEnableOption "Steam and gaming packages";
   };
 
-  environment.systemPackages = with pkgs; [
-    cudaPackages.cudatoolkit
-    vim
-    wget
-    git
-    power-profiles-daemon
-    config.boot.kernelPackages.cpupower
-    jdk21
-    lshw
-    asusctl
-    powertop
-    rar
-    zip
-    unzip
-    brightnessctl
-    gnome-keyring
-    libnotify
-    pavucontrol
-    bluez
-    bluez-tools
-    renderdoc
-    wl-mirror
+  config = {
+    programs = {
+      hyprland.enable = true;
+      dconf.enable = true;
+      zsh.enable = true;
 
-    nwg-displays
-    nwg-look
-    adw-gtk3
-    qt6Packages.qt6ct
+      steam = lib.mkIf config.my.gaming.enable {
+        enable = true;
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = true;
+        localNetworkGameTransfers.openFirewall = true;
+      };
 
-    vlc
-    lazydocker
-    tree-sitter
-    podman
-    egl-wayland
-    gpu-screen-recorder
+      obs-studio = {
+        enable = true;
+        plugins = with pkgs.obs-studio-plugins; [
+          wlrobs
+          obs-pipewire-audio-capture
+          obs-vaapi
+        ];
+      };
+    };
 
-    #catppuccin-sddm
-    #libsForQt5.qt5.qtgraphicaleffects
-    #libsForQt5.qt5.qtquickcontrols2
-    #libsForQt5.qt5.qtsvg
-    fzf
-    sbctl
-    upower
-    uv
-    protonplus
-    #qt6.qtdeclarative
+    environment.systemPackages = with pkgs; [
+      vim
+      wget
+      git
+      config.boot.kernelPackages.cpupower
+      jdk21
+      lshw
+      rar
+      zip
+      unzip
+      gnome-keyring
+      libnotify
+      pavucontrol
+      renderdoc
+      wl-mirror
 
-    nodejs_latest
-    opencode
-    discord
-    antigravity-cli
+      nwg-displays
+      nwg-look
+      adw-gtk3
+      qt6Packages.qt6ct
 
+      vlc
+      tree-sitter
+      gpu-screen-recorder
 
-    kitty
-    btop-cuda
-    cloudflared
-  ];
+      fzf
+      uv
+      nodejs_latest
+      opencode
+      discord
+      antigravity-cli
 
-
+      kitty
+      btopPkg
+      cloudflared
+    ] ++ lib.optionals config.my.gaming.enable [
+      protonplus
+    ];
+  };
 }

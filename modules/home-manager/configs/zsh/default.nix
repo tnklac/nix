@@ -1,4 +1,4 @@
-{pkgs, ...}:
+{ pkgs, hostName, ... }:
 
 {
 	programs.zsh = {
@@ -6,7 +6,7 @@
 		autosuggestion.enable = true;
 		shellAliases = {
 			upd = "nix flake update --flake ~/nixos";
-			upg = "sudo nixos-rebuild switch --flake ~/nixos#cyme-asus";
+			upg = "sudo nixos-rebuild switch --flake ~/nixos#${hostName}";
 			gc = "sudo nix-collect-garbage -d";
 			hgc = "nix-collect-garbage -d";
 		};
