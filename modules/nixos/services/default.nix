@@ -24,6 +24,8 @@
       client.enable = true;
     };
 
+    thermald.enable = true;
+
 
 
     

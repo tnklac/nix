@@ -70,15 +70,15 @@
       #   };
       # };
 
-      settings = {
-        Resolve = {
-          DNS = "8.8.8.8#dns.google 8.8.4.4#dns.google";
-          DNSOverTLS = "yes";
-          DNSSEC = "true";
-          Domains = [ "~." ];
-          FallbackDNS = [];
-        };
-      };
+      # settings = {
+      #   Resolve = {
+      #     DNS = "8.8.8.8#dns.google 8.8.4.4#dns.google";
+      #     DNSOverTLS = "yes";
+      #     DNSSEC = "true";
+      #     Domains = [ "~." ];
+      #     FallbackDNS = [];
+      #   };
+      # };
 
 
     };
@@ -105,6 +105,26 @@
 
     integrated.configuration = {
       services.xserver.videoDrivers = pkgs.lib.mkForce ["modesetting"];
+      environment.sessionVariables = {
+        __GLX_VENDOR_LIBRARY_NAME = pkgs.lib.mkForce "mesa";
+        LIBVA_DRIVER_NAME = pkgs.lib.mkForce "iHD";
+      };
+
+      boot.blacklistedKernelModules = [
+        "nouveau"
+        "nvidia"
+        "nvidia_drm"
+        "nvidia_modeset"
+        "nvidia_uvm"
+      ];
+
+      # Power off NVIDIA dGPU (VGA + Audio) completely on PCI bus
+      services.udev.extraRules = ''
+        # Remove NVIDIA Audio devices, if present
+        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
+        # Remove NVIDIA VGA/3D controller devices
+        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", ATTR{power/control}="auto", ATTR{remove}="1"
+      '';
     };
   };
 

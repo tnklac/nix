@@ -94,6 +94,7 @@
 
     kitty
     btop
+    cloudflared
   ];
 
 
