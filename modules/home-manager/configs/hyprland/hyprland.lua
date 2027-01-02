@@ -90,6 +90,8 @@ local regionCapture = "noctalia msg screenshot-region"
 hl.on("hyprland.start", function () 
   hl.exec_cmd(shell)
   hl.exec_cmd("fcitx5")
+  hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
+  hl.exec_cmd("sh -c 'printf \"Xcursor.theme: Bibata-Modern-Ice\\nXcursor.size: 24\\n\" | xrdb -merge'")
 end)
 
 

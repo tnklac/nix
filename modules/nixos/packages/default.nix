@@ -18,6 +18,9 @@ in
         remotePlay.openFirewall = true;
         dedicatedServer.openFirewall = true;
         localNetworkGameTransfers.openFirewall = true;
+        extraPackages = with pkgs; [
+          bibata-cursors
+        ];
       };
 
       obs-studio.enable = true;

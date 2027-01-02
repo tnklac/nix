@@ -4,7 +4,10 @@ let
 in
 {
   security = {
-    polkit.enable = true;
+    polkit = {
+      enable = true;
+      enablePkexecWrapper = true;
+    };
     wrappers = {
       btop = {
         owner = "root";

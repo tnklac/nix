@@ -1,54 +1,42 @@
-{ pkgs, ... }: {
-
+{ pkgs, osConfig, ... }:
+{
   home.pointerCursor = {
     gtk.enable = true;
     x11.enable = true;
-    
+    hyprcursor.enable = true;
     package = pkgs.bibata-cursors;
-    
-    name = "Bibata-Modern-Ice"; 
-    
-    size = 24; 
+    name = "Bibata-Modern-Ice";
+    size = 24;
   };
 
-  # gtk = {
-  #   enable = true;
+  # Sync GTK3 & GTK4 theme, icons, and font (from my.font); dark/light mode is controlled dynamically by Noctalia via dconf
+  gtk = {
+    enable = true;
+    theme = {
+      name = "adw-gtk3";
+      package = pkgs.adw-gtk3;
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+    font = {
+      name = osConfig.my.font.name;
+      size = osConfig.my.font.size;
+    };
+    gtk4.theme = null;
+  };
 
-  #   # theme = {
-  #   #   name = "catppuccin-mocha-blue-standard";
-  #   # 
-  #   # package = pkgs.catppuccin-gtk.override {
-  #   #     accents = [ "blue" ]; 
-  #   #     size = "standard";
-  #   #     variant = "mocha";    
-  #   #   };
-  #   # };
+  xdg.configFile."gtk-3.0/settings.ini".force = true;
+  xdg.configFile."gtk-4.0/settings.ini".force = true;
 
-  #   # iconTheme = {
-  #   #   name = "Papirus-Dark";
-  #   #   package = pkgs.papirus-icon-theme;
-  #   # };
-
-  #   font = {
-  #     name = "JetBrainsMono Nerd Font";
-  #     size = 11;
-  #   };
-
-  #   # gtk3.extraConfig = {
-  #   #   gtk-application-prefer-dark-theme = 1;
-  #   # };
-  #   # gtk4.extraConfig = {
-  #   #   gtk-application-prefer-dark-theme = 1;
-  #   # };
-  #   # gtk4.theme = null;
-  # };
-
-  # qt = {
-  #   enable = true;
-  # };
+  qt = {
+    enable = true;
+    platformTheme.name = "qtct";
+  };
 
   home.packages = with pkgs; [
-    libsForQt5.qtstyleplugins # Plugin tương tự cho Qt5
+    kdePackages.breeze
+    libsForQt5.qtstyleplugins
   ];
-  
 }
