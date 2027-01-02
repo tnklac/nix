@@ -1,11 +1,9 @@
-{lib, pkgs, ...}:
+{ pkgs, ... }:
 {
   xdg.portal = {
-  	enable = true;
-
+    enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
     ];
   };
-
 }

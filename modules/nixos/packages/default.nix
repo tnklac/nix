@@ -20,14 +20,7 @@ in
         localNetworkGameTransfers.openFirewall = true;
       };
 
-      obs-studio = {
-        enable = true;
-        plugins = with pkgs.obs-studio-plugins; [
-          wlrobs
-          obs-pipewire-audio-capture
-          obs-vaapi
-        ];
-      };
+      obs-studio.enable = true;
     };
 
     environment.systemPackages = with pkgs; [
@@ -35,36 +28,15 @@ in
       wget
       git
       config.boot.kernelPackages.cpupower
-      jdk21
       lshw
+      gparted
+      openvpn
       rar
       zip
       unzip
-      gnome-keyring
       libnotify
       pavucontrol
-      renderdoc
-      wl-mirror
-
-      nwg-displays
-      nwg-look
-      adw-gtk3
-      qt6Packages.qt6ct
-
-      vlc
-      tree-sitter
-      gpu-screen-recorder
-
-      fzf
-      uv
-      nodejs_latest
-      opencode
-      discord
-      antigravity-cli
-
-      kitty
       btopPkg
-      cloudflared
     ] ++ lib.optionals config.my.gaming.enable [
       protonplus
     ];

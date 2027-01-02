@@ -1,21 +1,12 @@
-{pkgs, ...}:
+{ pkgs, ... }:
 {
   i18n.inputMethod = {
-    	type = "fcitx5";
-      enable = true;
-  		fcitx5.addons = with pkgs; [
-        fcitx5-gtk
-        qt6Packages.fcitx5-configtool
-        fcitx5-bamboo
-  		];
-    };
-
-
-
-  
-    #environment.sessionVariables = {
-    #  GTK_IM_MODULE = "fcitx5";
-    #  QT_IM_MODULE = "fcitx5";
-    #  XMODIFIERS = "@im=fcitx5";
-    #};
+    type = "fcitx5";
+    enable = true;
+    fcitx5.addons = with pkgs; [
+      fcitx5-gtk
+      qt6Packages.fcitx5-configtool
+      fcitx5-bamboo
+    ];
+  };
 }

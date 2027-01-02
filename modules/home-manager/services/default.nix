@@ -1,12 +1,6 @@
 { pkgs, lib, ... }:
 
 {
-	# Gnome Keyring
-  	services.gnome-keyring = {
-		enable = true;
-  	  	components = ["secrets" "ssh"];
-  	};
-
     services.playerctld.enable = true;
 
   	# Mpris Proxy (Bluetooth media control)

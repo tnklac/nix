@@ -5,6 +5,12 @@
     		vscode
     		obsidian
     		# mysql-workbench
+        jdk21
+        nodejs_latest
+        uv
+        opencode
+        antigravity-cli
+        renderdoc
 	];
 
   programs.firefox = {

@@ -10,10 +10,6 @@
       "render"
     ] ++ lib.optionals config.my.virtualisation.docker.enable [ "docker" ];
 
-    packages = with pkgs; [
-      tree
-    ];
-
     shell = pkgs.zsh;
   };
 }

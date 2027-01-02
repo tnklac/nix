@@ -2,7 +2,10 @@
 
 {
 	programs.kitty = {
-		enable = false;
+		enable = true;
+    extraConfig = ''
+      include themes/noctalia.conf
+    '';
     keybindings = {
       "ctrl+shift+h" = "no_op";
       "ctrl+shift+l" = "no_op";

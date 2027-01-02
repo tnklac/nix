@@ -1,25 +1,14 @@
-{pkgs, ...}:
-
+{ pkgs, ... }:
 
 {
-	home.packages = with pkgs ; [
-    lua-language-server
-    nil
-    clang-tools
-    pyright
-    #gcc
+  home.packages = with pkgs; [
     sqls
     sql-formatter
-    postgres-language-server
 
-    openvpn
-
-
-    
     ripgrep
-    zsh-powerlevel10k
-    gparted
-    steam-run
+    fzf
+    tree
+    cloudflared
     wl-clipboard
     imagemagick
   ];
