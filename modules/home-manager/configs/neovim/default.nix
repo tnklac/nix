@@ -12,6 +12,8 @@
   ./plugins/dashboard.nix
   ./plugins/treesitter.nix
   ./plugins/render-markdown.nix
+  ./plugins/ipynb.nix
+  ./plugins/gitsigns.nix
   ];
 
 

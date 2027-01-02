@@ -528,7 +528,8 @@
         "hyprland": "hyprland",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
-        "spicetify-nix": "spicetify-nix"
+        "spicetify-nix": "spicetify-nix",
+        "zalo-for-linux": "zalo-for-linux"
       }
     },
     "spicetify-nix": {
@@ -630,6 +631,26 @@
       "original": {
         "owner": "hyprwm",
         "repo": "xdg-desktop-portal-hyprland",
+        "type": "github"
+      }
+    },
+    "zalo-for-linux": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797869541,
+        "narHash": "sha256-MGf4WsijtEZM4+MOdBeOPx6WQhzgOBTwyBvSQXWBd4k=",
+        "owner": "VN-Linux-Family",
+        "repo": "zalo-for-linux",
+        "rev": "07312b318e2e0597f5e71618aa22b91450a8976b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "VN-Linux-Family",
+        "repo": "zalo-for-linux",
         "type": "github"
       }
     }

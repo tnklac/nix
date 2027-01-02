@@ -2,7 +2,6 @@
 
 {
 	home.packages = with pkgs; [
-    		vscode
     		obsidian
     		# mysql-workbench
         jdk21
