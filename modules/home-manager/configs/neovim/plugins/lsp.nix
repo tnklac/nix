@@ -16,6 +16,18 @@
             },
           })
 
+          vim.lsp.config('nil_ls', {
+            settings = {
+              ['nil'] = {
+                nix = {
+                  flake = {
+                    autoArchive = false,
+                  },
+                },
+              },
+            },
+          })
+
 
 
           vim.lsp.enable({
@@ -23,7 +35,6 @@
             "pyright",
             "clangd",
             "nil_ls",
-            "qmlls",
             "postgres_lsp",
             "gopls",
           })

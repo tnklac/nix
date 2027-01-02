@@ -14,7 +14,7 @@
         mode = "buffers",
         numbers = "ordinal",
         diagnostics = "nvim_lsp",
-        seperator_style = "slant",
+        separator_style = "slant",
 
         custom_filter = function(buf_number)
           local buftype = vim.bo[buf_number].buftype
@@ -44,11 +44,11 @@
             separator = true,       
           }
         },
-
-        vim.keymap.set('n', '<S-l>', '<Cmd>BufferLineCycleNext<CR>', { desc = 'Next Buffer' }),
-        vim.keymap.set('n', '<S-h>', '<Cmd>BufferLineCyclePrev<CR>', { desc = 'Prev Buffer' })
       }
     }
+
+        vim.keymap.set('n', '<S-l>', '<Cmd>BufferLineCycleNext<CR>', { desc = 'Next Buffer' })
+        vim.keymap.set('n', '<S-h>', '<Cmd>BufferLineCyclePrev<CR>', { desc = 'Prev Buffer' })
         '';
 
       }
