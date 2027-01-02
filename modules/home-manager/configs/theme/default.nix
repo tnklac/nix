@@ -37,6 +37,5 @@
 
   home.packages = with pkgs; [
     kdePackages.breeze
-    libsForQt5.qtstyleplugins
   ];
 }
