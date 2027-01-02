@@ -21,6 +21,37 @@
 ---- MONITORS ----
 ------------------
 
+-- Load hy3 plugin (i3-like manual tiling & tabbed groups)
+local hy3_path = (os.getenv("HOME") or "") .. "/.config/hypr/plugins/libhy3.so"
+pcall(hl.plugin.load, hy3_path)
+
+local function is_plugin_loaded(name)
+    for _, v in pairs(hl.get_loaded_plugins()) do
+        if v.name == name then
+            return true
+        end
+    end
+    return false
+end
+
+if is_plugin_loaded("hy3") then
+    hl.config({
+        plugin = {
+            hy3 = {
+                node_collapse_policy = 2,
+                tabs = {
+                    height = 20,
+                    padding = 5,
+                    radius = 6,
+                    text_font = "CaskaydiaCove Nerd Font",
+                    text_height = 9,
+                    text_padding = 6,
+                },
+            },
+        },
+    })
+end
+
 -- See https://wiki.hypr.land/configuring/core/monitors/
 local function get_edp_mode()
     local f = io.open("/sys/class/power_supply/ACAD/online", "r")
@@ -161,7 +192,7 @@ hl.config({
 
         allow_tearing = false,
 
-        layout = "dwindle",
+        layout = "hy3",
     },
 
     decoration = {
@@ -332,13 +363,36 @@ hl.bind(mainMod .. " + BACKSPACE", hl.dsp.exec_cmd(sessionMenu))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(launcher))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + I", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(sessionLock))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(screenCapture))
 hl.bind(mainMod .. " + SHIFT +  S", hl.dsp.exec_cmd(regionCapture))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
+
+-- i3-like hy3 layout, group, focus & window move keybinds (native Lua API)
+if hl.plugin.hy3 then
+    local hy3 = hl.plugin.hy3
+
+    hl.bind(mainMod .. " + B",         hy3.make_group("h"))          -- split horizontal
+    hl.bind(mainMod .. " + V",         hy3.make_group("v"))          -- split vertical
+    hl.bind(mainMod .. " + I",         hy3.change_group("opposite")) -- toggle split h <-> v
+    hl.bind(mainMod .. " + W",         hy3.make_group("tab"))        -- tabbed group (i3)
+    hl.bind(mainMod .. " + SHIFT + W", hy3.change_group("untab"))    -- untab group
+    hl.bind(mainMod .. " + A",         hy3.expand("expand"))         -- focus parent (i3)
+    hl.bind(mainMod .. " + SHIFT + A", hy3.expand("base"))           -- reset focus to window
+
+    -- Move focus (hy3)
+    hl.bind(mainMod .. " + H", hy3.move_focus("left"))
+    hl.bind(mainMod .. " + L", hy3.move_focus("right"))
+    hl.bind(mainMod .. " + K", hy3.move_focus("up"))
+    hl.bind(mainMod .. " + J", hy3.move_focus("down"))
+
+    -- Move window (hy3)
+    hl.bind(mainMod .. " + CTRL + H", hy3.move_window("left"))
+    hl.bind(mainMod .. " + CTRL + J", hy3.move_window("down"))
+    hl.bind(mainMod .. " + CTRL + K", hy3.move_window("up"))
+    hl.bind(mainMod .. " + CTRL + L", hy3.move_window("right"))
+end
 hl.bind("SUPER + SHIFT + R", function()
     local mon = hl.get_monitor("eDP-1")
     local current = (mon and mon.transform) or 0
@@ -354,19 +408,6 @@ end)
 
 
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.kill())
-
--- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + K",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
-
-
-
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.move({ direction = "left" }))
-hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.move({ direction = "down" }))
-hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.move({ direction = "up" }))
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.move({ direction = "right" }))
 
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.resize({x = 50, y = 0, relative = true }))
