@@ -410,10 +410,54 @@ end)
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.kill())
 
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.resize({x = 50, y = 0, relative = true }))
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.resize({x = -50, y = 0, relative = true }))
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.resize({x = 0, y = -50, relative = true }))
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.resize({x = 0, y = 50, relative = true }))
+
+-- Edge-aware resize: always move the divider edge in the pressed direction
+local function resize_edge(dir, step)
+    return function()
+        local w = hl.get_active_window()
+        local m = w and w.monitor
+        local dx, dy = 0, 0
+        if dir == "left" then
+            dx = -step
+        elseif dir == "right" then
+            dx = step
+        elseif dir == "up" then
+            dy = -step
+        elseif dir == "down" then
+            dy = step
+        end
+
+        if w and m and w.at and w.size then
+            local scale = m.scale or 1
+            local res = m.reserved or {}
+            local tol = 25
+            if dy ~= 0 then
+                local work_top = m.y + (res.top or 0)
+                local work_bottom = m.y + (m.height / scale) - (res.bottom or 0)
+                local at_bottom = math.abs((w.at.y + w.size.y) - work_bottom) <= tol
+                local at_top = math.abs(w.at.y - work_top) <= tol
+                if at_bottom and not at_top then
+                    dy = -dy
+                end
+            elseif dx ~= 0 then
+                local work_left = m.x + (res.left or 0)
+                local work_right = m.x + (m.width / scale) - (res.right or 0)
+                local at_right = math.abs((w.at.x + w.size.x) - work_right) <= tol
+                local at_left = math.abs(w.at.x - work_left) <= tol
+                if at_right and not at_left then
+                    dx = -dx
+                end
+            end
+        end
+
+        hl.dispatch(hl.dsp.window.resize({ x = dx, y = dy, relative = true }))
+    end
+end
+
+hl.bind(mainMod .. " + SHIFT + L", resize_edge("right", 50), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + H", resize_edge("left",  50), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + K", resize_edge("up",    50), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + J", resize_edge("down",  50), { repeating = true })
 
 
 
